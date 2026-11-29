@@ -51,195 +51,201 @@ I used a Microsoft 365 E5 trial tenant to build and test identity-governance con
 
 Each screenshot is embedded below and links to its full-size image. Put the images in the evidence folder using the filenames shown in the links.
 
-### Part 1: 1. Identities, groups, and emergency access
+### Part 1: Identities, groups, and emergency access
 
-### Step 01: Test identities
+#### Step 01: Lab test identities
 
-Created five fictional Microsoft Entra users for Finance, HR, IT, and Marketing scenarios.
+Created five fictional Entra users for Finance, HR, IT, and Marketing scenarios.
 
-[![Step 01: Test identities](evidence/01-test-users.png)](evidence/01-test-users.png)
+[![Step 01: Lab test identities](evidence/01-test-users.png)](evidence/01-test-users.png)
 
-### Step 02: RBAC security groups
+#### Step 02: RBAC security groups
 
 Created department and function groups so access can be assigned and removed through group membership.
 
 [![Step 02: RBAC security groups](evidence/02-rbac-groups.png)](evidence/02-rbac-groups.png)
 
-### Step 03: Emergency admin roles
+#### Step 03: Emergency admin roles
 
 Created two dedicated emergency accounts and assigned permanent Global Administrator roles for recovery testing.
 
 [![Step 03: Emergency admin roles](evidence/03-emergency-admin-roles.png)](evidence/03-emergency-admin-roles.png)
 
-### Step 04: Emergency access group
+#### Step 04: Emergency access group
 
 Created a group containing the two emergency accounts for explicit Conditional Access exclusions.
 
 [![Step 04: Emergency access group](evidence/13-emergency-access-group.png)](evidence/13-emergency-access-group.png)
 
-### Part 2: 2. Privileged Identity Management
+### Part 2: Privileged Identity Management
 
-### Step 05: PIM Helpdesk policy
+#### Step 05: PIM Helpdesk policy
 
 Configured a one-hour maximum activation, Azure MFA, justification, and approval for Helpdesk Administrator.
 
 [![Step 05: PIM Helpdesk policy](evidence/04-pim-helpdesk-policy.png)](evidence/04-pim-helpdesk-policy.png)
 
-### Step 06: Maya's eligible assignment
+#### Step 06: Maya's eligible assignment
 
 Assigned Maya eligible Helpdesk Administrator access instead of keeping the role active all the time.
 
 [![Step 06: Maya's eligible assignment](evidence/05-maya-pim-eligible.png)](evidence/05-maya-pim-eligible.png)
 
-### Step 07: Activation request
+#### Step 07: Activation request
 
 Submitted a time-limited activation request with a business justification.
 
 [![Step 07: Activation request](evidence/06-maya-activation-request.png)](evidence/06-maya-activation-request.png)
 
-### Step 08: Unexpected role deactivated
+#### Step 08: Unexpected role deactivated
 
 Captured an unintended privileged-role activation, deactivated it, and traced the issue to the missing eligible Helpdesk assignment.
 
 [![Step 08: Unexpected role deactivated](evidence/07-pim-unintended-role-deactivated.png)](evidence/07-pim-unintended-role-deactivated.png)
 
-### Step 09: Approval recorded
+#### Step 09: Approval recorded
 
 Recorded approval for the corrected Helpdesk Administrator activation request.
 
 [![Step 09: Approval recorded](evidence/08-noah-pim-approval.png)](evidence/08-noah-pim-approval.png)
 
-### Step 10: Helpdesk role active
+#### Step 10: Helpdesk role active
 
 Verified that the approved role became active for its short activation window.
 
 [![Step 10: Helpdesk role active](evidence/09-maya-helpdesk-active.png)](evidence/09-maya-helpdesk-active.png)
 
-### Step 11: Password reset test
+#### Step 11: Password reset test
 
 Used the temporary Helpdesk Administrator role to reset Ava's password.
 
 [![Step 11: Password reset test](evidence/10-helpdesk-password-reset-test.png)](evidence/10-helpdesk-password-reset-test.png)
 
-### Step 12: Role deactivated after use
+#### Step 12: Role deactivated after use
 
 Deactivated the temporary role after the support task was complete.
 
 [![Step 12: Role deactivated after use](evidence/11-maya-role-deactivated.png)](evidence/11-maya-role-deactivated.png)
 
-### Step 13: Password reset audit event
+#### Step 13: Password reset audit event
 
 Reviewed the audit event to connect the administrative action to its actor and target.
 
 [![Step 13: Password reset audit event](evidence/12-password-reset-audit-event.png)](evidence/12-password-reset-audit-event.png)
 
-### Part 3: 3. Conditional Access
+### Part 3: Conditional Access and transition
 
-### Step 14: CA001: require MFA for all users
+#### Step 14: CA001: require MFA for all users
 
 Built an all-user MFA policy in Report-only before switching from Security Defaults.
 
 [![Step 14: CA001: require MFA for all users](evidence/14-ca001-mfa-report-only.png)](evidence/14-ca001-mfa-report-only.png)
 
-### Step 15: CA001 baseline What If
+#### Step 15: CA001 baseline What If
 
-Simulated Maya's access before enforcement to inspect the policy evaluation.
+Simulated Maya's access before enforcement to inspect policy evaluation.
 
 [![Step 15: CA001 baseline What If](evidence/15-ca001-whatif-maya.png)](evidence/15-ca001-whatif-maya.png)
 
-### Step 16: CA002: require MFA for admin roles
+#### Step 16: CA002: require MFA for admin roles
 
 Created a dedicated MFA policy for Global Administrator and Helpdesk Administrator roles.
 
 [![Step 16: CA002: require MFA for admin roles](evidence/16-ca002-admin-mfa-report-only.png)](evidence/16-ca002-admin-mfa-report-only.png)
 
-### Step 17: CA003: block legacy authentication
+#### Step 17: CA003: block legacy authentication
 
 Targeted Exchange ActiveSync and Other clients and configured Block access.
 
 [![Step 17: CA003: block legacy authentication](evidence/17-ca003-block-legacy-report-only.png)](evidence/17-ca003-block-legacy-report-only.png)
 
-### Step 18: Policy review before transition
+#### Step 18: Policy review before transition
 
-Checked all three staged Conditional Access policies together before changing the tenant baseline.
+Checked all three staged Conditional Access policies before changing the tenant baseline.
 
 [![Step 18: Policy review before transition](evidence/18-ca-policy-overview-report-only.png)](evidence/18-ca-policy-overview-report-only.png)
 
-### Step 19: Security Defaults before transition
+#### Step 19: Security Defaults before transition
 
 Recorded that Security Defaults were enabled before the Conditional Access cutover.
 
 [![Step 19: Security Defaults before transition](evidence/19-security-defaults-before-transition.png)](evidence/19-security-defaults-before-transition.png)
 
-### Step 20: Security Defaults disabled
+#### Step 20: Security Defaults disabled
 
 Disabled Security Defaults so the staged Conditional Access policies could be enabled.
 
 [![Step 20: Security Defaults disabled](evidence/20-security-defaults-disabled.png)](evidence/20-security-defaults-disabled.png)
 
-### Step 21: Conditional Access policies enabled
+#### Step 21: Conditional Access policies enabled
 
 Verified CA001, CA002, and CA003 were enabled after the transition.
 
 [![Step 21: Conditional Access policies enabled](evidence/21-ca-policies-enabled.png)](evidence/21-ca-policies-enabled.png)
 
-### Step 22: CA001 What If after enforcement
+#### Step 22: CA001 What If after enforcement
 
 Validated the enabled all-user MFA policy in the What If simulator.
 
 [![Step 22: CA001 What If after enforcement](evidence/22-ca001-whatif-after-enforcement.png)](evidence/22-ca001-whatif-after-enforcement.png)
 
-### Part 4: 4. User lifecycle
+### Part 4: Mover and offboarding
 
-### Step 23: Mover: Marketing to Finance
+#### Step 23: Mover: Marketing to Finance
 
 Removed Liam from Marketing and added him to Finance to model a department change using group-based access.
 
 [![Step 23: Mover: Marketing to Finance](evidence/24-mover-marketing-to-finance.png)](evidence/24-mover-marketing-to-finance.png)
 
-### Step 24: Offboarding: block sign-in
+#### Step 24: Offboarding: block sign-in
 
 Disabled Eli's fictional account to block new sign-ins.
 
 [![Step 24: Offboarding: block sign-in](evidence/25-eli-offboarding-account-disabled.png)](evidence/25-eli-offboarding-account-disabled.png)
 
-### Step 25: Offboarding: revoke sessions
+#### Step 25: Offboarding: revoke sessions
 
 Revoked Eli's sessions as part of the access-removal sequence.
 
 [![Step 25: Offboarding: revoke sessions](evidence/26-eli-sessions-revoked.png)](evidence/26-eli-sessions-revoked.png)
 
-### Step 26: Offboarding: remove group access
+#### Step 26: Offboarding: remove group access
 
 Removed Eli from Finance and All Employees groups while retaining the disabled account for auditability.
 
 [![Step 26: Offboarding: remove group access](evidence/27-eli-group-access-removed.png)](evidence/27-eli-group-access-removed.png)
 
-### Part 5: 5. Access review
-
-### Step 27: Offboarding audit trail
+#### Step 27: Offboarding audit trail
 
 Filtered Entra audit logs to review Eli's account and group changes.
 
 [![Step 27: Offboarding audit trail](evidence/30-eli-offboarding-audit-log.png)](evidence/30-eli-offboarding-audit-log.png)
 
-### Step 28: Finance access review created
+### Part 5: Access review
+
+#### Step 28: Finance access review created
 
 Created a one-time access review for the GCT Finance group.
 
 [![Step 28: Finance access review created](evidence/28-finance-access-review-created.png)](evidence/28-finance-access-review-created.png)
 
-### Step 29: Finance access review scheduled
+#### Step 29: Finance access review scheduled
 
 Verified the review scope, period, and selected reviewer configuration.
 
 [![Step 29: Finance access review scheduled](evidence/29-finance-review-scheduled.png)](evidence/29-finance-review-scheduled.png)
 
-### Step 30: Finance review decisions
+#### Step 30: Finance review decisions
 
 Reviewed Ava and Liam, approved both, and recorded a business justification for each.
 
 [![Step 30: Finance review decisions](evidence/30-matt-finance-review-decisions.png)](evidence/30-matt-finance-review-decisions.png)
+
+#### Step 31: Finance review results applied
+
+Applied the manual review results; both users remained approved and no group membership was removed.
+
+[![Step 31: Finance review results applied](evidence/31-finance-access-review-applied.png)](evidence/31-finance-access-review-applied.png)
 
 **Validation note:** CA003 was configured and enabled, but its What If legacy-client simulation was skipped. This project does not claim that simulation as a test result.
 
