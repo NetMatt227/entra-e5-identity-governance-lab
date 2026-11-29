@@ -53,11 +53,11 @@ This lab maps selected identity-governance activities to **NIST CSF 2.0** outcom
 
 ## Conditional Access policies
 
-| Policy | Scope and control | State |
-| --- | --- | --- |
-| CA001 - Require MFA for all users | All users except the emergency access group; all resources; require MFA. | On |
-| CA002 - Require MFA for admin roles | Global Administrator and Helpdesk Administrator roles except the emergency access group; all resources; require MFA. | On |
-| CA003 - Block legacy authentication | All users; Exchange ActiveSync and Other clients; block access. | On |
+| Policy | Scope and control | State | NIST CSF 2.0 alignment |
+| --- | --- | --- | --- |
+| CA001 - Require MFA for all users | All users except the emergency access group; all resources; require MFA. | On | PR.AA-03 |
+| CA002 - Require MFA for admin roles | Global Administrator and Helpdesk Administrator roles except the emergency access group; all resources; require MFA. | On | PR.AA-03, PR.AA-05 |
+| CA003 - Block legacy authentication | All users; Exchange ActiveSync and Other clients; block access. | On | PR.AA-03, PR.AA-05 |
 
 **Azure-management scope decision:** A separate Azure-management MFA policy was not created. CA001 already targets all resources and requires MFA. The picker did not expose the intended Windows Azure Service Management API target, so I did not select the similarly named Windows Azure Active Directory resource.
 
