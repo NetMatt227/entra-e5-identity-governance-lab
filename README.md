@@ -17,6 +17,20 @@ I used a Microsoft 365 E5 trial tenant to build and test identity-governance con
 - Mover and offboarding workflows, including session revocation and audit review.
 - A manual access review with documented decisions.
 
+## NIST Cybersecurity Framework 2.0 alignment
+
+This lab maps selected identity-governance activities to **NIST CSF 2.0** outcomes. The CSF is an outcome-based framework, not a product checklist. This is an educational alignment, not a certification, audit, or claim that the tenant satisfies every NIST requirement. [Read NIST CSF 2.0](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final).
+
+| NIST CSF 2.0 outcome | How this lab relates |
+| --- | --- |
+| **GV.PO-01 — Policy** | The CA and PIM settings implement a documented fictional identity-policy baseline. The lab does not model management approval or organization-wide policy communication. |
+| **GV.RR-02 — Roles, responsibilities, and authorities** | The PIM approver and temporary Helpdesk Administrator role separate the approval and support responsibilities. |
+| **PR.AA-01 — Identity management** | Test identities and their group memberships are created, changed, and disabled through the lifecycle scenarios. |
+| **PR.AA-03 — Authentication** | MFA is required by CA001 and CA002; CA003 blocks the configured legacy client types. |
+| **PR.AA-05 — Access permissions** | RBAC groups, eligible PIM activation, role limits, and the Finance access review demonstrate policy-managed access, least privilege, and review. |
+| **PR.PS-04 — Log records** | Entra audit records were reviewed for the password-reset and offboarding actions. |
+| **DE.CM-03 — Continuous monitoring** | Reviewing user and administrator activity in audit logs supports this outcome. The lab does not configure a continuous monitoring pipeline or alerts. |
+
 ## Outcomes
 
 | Area | Outcome |
@@ -272,6 +286,10 @@ Applied the manual review results; both users remained approved and no group mem
 ## Evidence folder
 
 Place the linked screenshot files in the evidence folder. Keep the filenames exact or update their links in this README.
+
+## NIST reference
+
+- NIST, [The NIST Cybersecurity Framework (CSF) 2.0, CSWP 29](https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final), February 26, 2024.
 
 ## Future improvements
 
